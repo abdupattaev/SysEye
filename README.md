@@ -6,7 +6,7 @@ A free, open-source task manager for the macOS menu bar.
 
 I built SysEye because I wanted to glance at a few live graphs while building things on my Mac. Most of the tools I tried cost money or locked me into a layout I couldn’t change. I wanted to choose what I saw and get back to work. I hope you find it useful too.
 
-**[Download SysEye 1.2 for Apple silicon](https://github.com/abdupattaev/SysEye/releases/download/v1.2/SysEye-1.2-arm64.zip)** · [Project page](https://abdupattaev.github.io/SysEye/) · [Release notes](https://github.com/abdupattaev/SysEye/releases/tag/v1.2)
+**[Download SysEye 1.2 for Apple silicon](https://github.com/abdupattaev/SysEye/raw/refs/heads/main/docs/downloads/SysEye-1.2-arm64.zip)** · [Project page](https://abdupattaev.github.io/SysEye/) · [Release notes](https://github.com/abdupattaev/SysEye/blob/main/RELEASES.md)
 
 ## Getting started
 
