@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SysEye is a free, open-source menu bar task manager for macOS. See live CPU, GPU, memory, swap, disk and network activity while you build.">
+<title>SysEye — A free menu bar task manager for Mac</title>
+<link rel="icon" href="icon.png">
+<style>
+:root{color-scheme:light dark;--bg:#f7f9ff;--ink:#111a34;--muted:#505f7b;--blue:#254fdb;--line:#d9e0ed;--wash:#dde8ff}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.56 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 80% 35%,var(--wash),transparent 50%),var(--bg);min-height:100vh}
+header,main,footer{max-width:1140px;width:90%;margin:auto}
+header,footer,.brand,nav,.actions,.title,.row{display:flex;align-items:center}
+header,footer,.title,.row{justify-content:space-between}
+header{padding:30px 0}.brand{font-size:23px;letter-spacing:-.6px;font-weight:700;gap:9px}.brand img{width:48px;height:48px}
+a{color:var(--blue);text-underline-offset:4px}a:hover{text-decoration:underline}nav,.actions{gap:24px}nav a,footer a{color:inherit;text-decoration:none;font-weight:500}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:7%;padding:clamp(44px,8vh,104px) 0 82px}
+h1{font-size:clamp(48px,5.5vw,76px);line-height:1.02;letter-spacing:-.055em;margin:0 0 24px}
+h1 span{color:var(--blue)}p{color:var(--muted);margin:0}.lead{font-size:20px;max-width:490px;line-height:1.5}
+.actions{margin:32px 0 14px;flex-wrap:wrap;gap:14px 22px}.download{background:#2856e4;color:white;display:inline-flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;padding:14px 21px;border-radius:14px;box-shadow:0 6px 14px #234abd25}.download:hover{background:#1743cd;text-decoration:none}
+small{display:block;font-size:14px;color:var(--muted)}.install{font-size:14px;max-width:460px;margin-top:12px}
+figure{margin:0;min-width:0}figcaption{text-align:center;font-size:13px;color:var(--muted);margin-top:18px}
+.panel{color:#f9fbff;background:linear-gradient(133deg,#202842,#0f1425);padding:20px;border:1px solid #ffffff2a;box-shadow:0 32px 64px -28px #0c245c70,0 4px 12px #0c245c1a;border-radius:28px}
+.title{margin-bottom:17px;font-size:18px;font-weight:650}.title div{display:flex;align-items:center;gap:9px}.title img{width:32px}.title span,.row span{font-size:12px;color:#b7c6e3;font-weight:500}
+.charts,.mini{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.chart,.mini div{padding:14px;background:#ffffff09;border:1px solid #ffffff14;border-radius:16px}
+.row{font-size:14px;font-weight:600}.chart strong{font-size:34px;letter-spacing:-1px}.chart svg{display:block;width:100%;height:auto;background:radial-gradient(#ffffff26 1px,transparent 1px) 0 0/10px 10px}
+.mini{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px}.mini div{padding:12px 8px;text-align:center;font-size:clamp(12px,1.1vw,15px);white-space:nowrap;font-weight:600}.mini span{display:block;font-weight:400;color:#b7c6e3;font-size:12px;margin-bottom:5px}
+.guide{border-block:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:6%;padding:36px 0 44px}h2{font-size:19px;margin:0 0 9px;letter-spacing:-.02em}.guide p{font-size:16px}
+footer{padding:26px 0 40px;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+@media(prefers-color-scheme:dark){:root{--bg:#0c101b;--ink:#f3f6ff;--muted:#b5bfd3;--blue:#87acff;--line:#ffffff20;--wash:#172950}}
+@media(max-width:850px){.hero,.guide{grid-template-columns:1fr;gap:34px}.hero{padding:45px 0}.guide{gap:24px}header,main,footer{max-width:560px}.lead{font-size:18px}nav{gap:12px;font-size:14px}.panel{padding:13px}.row span{font-size:11px}.chart{padding:11px}.mini{gap:5px}.mini div{padding:10px 3px}.brand{font-size:20px}.brand img{width:40px;height:40px}header{padding-top:20px}}
+@media(max-width:380px){.mini{grid-template-columns:repeat(2,1fr)}.row span{display:none}}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="icon.png" alt="">SysEye</div><nav><a href="#controls">How it works</a><a href="https://github.com/abdupattaev/SysEye">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div>
+<h1>Keep an eye on<br>your <span>Mac.</span></h1>
+<p class="lead">A free, open-source task manager for your menu bar. Check live graphs while you build, then see which processes are using the most resources.</p>
+<div class="actions"><a class="download" href="https://github.com/abdupattaev/SysEye/releases/download/v1.2/SysEye-1.2-arm64.zip"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10M5 8l5 5 5-5M3 13v4h14v-4"/></svg>Download for Mac</a><a href="https://github.com/abdupattaev/SysEye#build-from-source">Build from source</a></div>
+<small>Version 1.2 · Apple silicon · macOS 26+ · ZIP, 2 MB</small>
+<p class="install">Unzip and move SysEye to Applications. This build isn’t notarized by Apple, so macOS may block it.</p>
+</div>
+<figure aria-label="Illustration of the menu bar dashboard with sample values">
+<div class="panel">
+<div class="title"><div><img src="icon.png" alt="">SysEye</div><span>30 seconds</span></div>
+<div class="charts">
+<div class="chart"><div class="row">CPU<span>Peak 68%</span></div><strong>32%</strong>
+<svg viewBox="0 0 200 90" aria-hidden="true"><defs><linearGradient id="a" x2="0" y2="1"><stop stop-color="#63c0ff" stop-opacity=".5"/><stop offset="1" stop-color="#379bff" stop-opacity=".04"/></linearGradient><path id="c" d="M2 72 Q10 70 15 64 T28 65 T42 50 T53 48 T68 57 T80 43 T93 31 T110 47 T128 56 T142 52 T158 64 T175 63 T198 61"/></defs><path d="M2 72 Q10 70 15 64 T28 65 T42 50 T53 48 T68 57 T80 43 T93 31 T110 47 T128 56 T142 52 T158 64 T175 63 T198 61V90H2Z" fill="url(#a)"/><use href="#c" stroke="#63c0ff" fill="none" stroke-width="2.7"/></svg></div>
+<div class="chart"><div class="row">GPU<span>Peak 81%</span></div><strong>57%</strong>
+<svg viewBox="0 0 200 90" aria-hidden="true"><defs><linearGradient id="b" x2="0" y2="1"><stop stop-color="#aa96ff" stop-opacity=".5"/><stop offset="1" stop-color="#9272ff" stop-opacity=".04"/></linearGradient><path id="g" d="M2 60 Q12 65 18 52 T35 45 T50 32 T69 23 T83 27 T99 26 T114 40 T137 41 T148 35 T167 43 T183 39 T198 39"/></defs><path d="M2 60 Q12 65 18 52 T35 45 T50 32 T69 23 T83 27 T99 26 T114 40 T137 41 T148 35 T167 43 T183 39 T198 39V90H2Z" fill="url(#b)"/><use href="#g" stroke="#b3a2ff" fill="none" stroke-width="2.7"/></svg></div>
+</div>
+<div class="mini"><div><span>Memory</span>62%</div><div><span>Disk</span>14 MB/s</div><div><span>Network</span>83 KB/s</div><div><span>Swap</span>1.2 GB</div></div>
+</div>
+<figcaption>Dashboard preview with sample readings</figcaption>
+</figure>
+</section>
+<section id="controls" class="guide">
+<div><h2>Click for a quick check</h2><p>See six graphs and your busiest apps. Choose which numbers stay in the menu bar or turn on the one-second hover preview.</p></div>
+<div><h2>Double-click for detail</h2><p>Review up to two minutes of activity. Right-click the CPU graph to compare individual performance and efficiency cores.</p></div>
+<div><h2>Find a busy process</h2><p>Search by name or PID and sort by resource use. The full process list loads only when you open Processes. Readings stay on your Mac.</p></div>
+</section>
+</main>
+<footer><span>Made by <a href="https://github.com/abdupattaev">@abdupattaev</a> · MIT license</span><nav><a href="https://github.com/abdupattaev/SysEye/releases/tag/v1.2">Release notes</a><a href="https://github.com/abdupattaev/SysEye/issues">Report an issue</a></nav></footer>
+</body>
+</html>
