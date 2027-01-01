@@ -20,15 +20,16 @@ h1{font-size:clamp(48px,5.5vw,76px);line-height:1.02;letter-spacing:-.055em;marg
 h1 span{color:var(--blue)}p{color:var(--muted);margin:0}.lead{font-size:20px;max-width:490px;line-height:1.5}
 .actions{margin:32px 0 14px;flex-wrap:wrap;gap:14px 22px}.download{background:#2856e4;color:white;display:inline-flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;padding:14px 21px;border-radius:14px;box-shadow:0 6px 14px #234abd25}.download:hover{background:#1743cd;text-decoration:none}
 small{display:block;font-size:14px;color:var(--muted)}.install{font-size:14px;max-width:460px;margin-top:12px}
-figure{margin:0;min-width:0}figcaption{text-align:center;font-size:13px;color:var(--muted);margin-top:18px}
+figure{margin:0;min-width:0;width:min(100%,386px);justify-self:center}figcaption{text-align:center;font-size:13px;color:var(--muted);margin-top:18px}
 .preview{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px;margin:0;padding:0;min-width:0;border:0}
 .preview legend,.preview input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .preview label{cursor:pointer;font-weight:550;font-size:14px;padding:6px 16px;border-radius:99px;color:var(--muted)}
 .preview label:hover{background:var(--line)}
 .preview input:checked+label{background:var(--ink);color:var(--bg)}
 .preview input:focus-visible+label{outline:3px solid var(--blue);outline-offset:2px}
-.preview img{display:none;width:min(100%,386px);height:auto;filter:drop-shadow(0 14px 17px #10185030)}
-.preview .images{min-width:0;flex-basis:100%;order:-1;margin:0 0 17px}
+.preview img{display:none;width:100%;height:auto;filter:drop-shadow(0 14px 17px #10185030)}
+.preview .images{min-width:0;flex-basis:100%;order:-1;margin:0 0 17px;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;aspect-ratio:414/593}
+.preview img.light{width:min(100%,327px);border-radius:15px;box-shadow:0 14px 30px #10185025;filter:none}
 #dark:checked~.images .dark,#light:checked~.images .light,#inspect:checked~.images .inspect{display:block;margin:auto}
 .guide{border-block:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:6%;padding:36px 0 44px}h2{font-size:19px;margin:0 0 9px;letter-spacing:-.02em}.guide p{font-size:16px}
 footer{padding:26px 0 40px;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:14px}
@@ -51,16 +52,16 @@ footer{padding:26px 0 40px;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:
 <figure>
 <fieldset class="preview">
 <legend>Choose a SysEye 1.3 dashboard screenshot</legend>
-<input id="dark" type="radio" name="preview" checked><label for="dark">Dark</label>
-<input id="light" type="radio" name="preview"><label for="light">Light</label>
+<input id="light" type="radio" name="preview" checked><label for="light">Light</label>
+<input id="dark" type="radio" name="preview"><label for="dark">Dark</label>
 <input id="inspect" type="radio" name="preview"><label for="inspect">Inspect</label>
 <div class="images">
-<img class="dark" src="screenshots/Dashboard-Dark.png" width="414" height="593" fetchpriority="high" alt="SysEye 1.3 in dark mode with six activity graphs and Cleanup and Performance buttons">
-<img class="light" src="screenshots/Dashboard-Light.png" width="414" height="593" loading="lazy" alt="SysEye 1.3 in light mode showing CPU, GPU, memory, swap, disk and network">
+<img class="light" src="screenshots/Dashboard-Expanded.png" width="796" height="1346" fetchpriority="high" alt="Expanded SysEye dashboard on an Apple M5 with six activity graphs, memory and transfer details, and Unity and Terminal listed under Top CPU apps">
+<img class="dark" src="screenshots/Dashboard-Dark.png" width="414" height="593" loading="lazy" alt="SysEye 1.3 in dark mode with six activity graphs and Cleanup and Performance buttons">
 <img class="inspect" src="screenshots/Dashboard-Inspect.png" width="414" height="593" loading="lazy" alt="Hovering over Disk shows read and write speeds and marks the same moment on all six graphs">
 </div>
 </fieldset>
-<figcaption>SysEye 1.3 dashboard with sample readings</figcaption>
+<figcaption>SysEye 1.3 menu bar dashboard</figcaption>
 </figure>
 </section>
 <section id="controls" class="guide">
