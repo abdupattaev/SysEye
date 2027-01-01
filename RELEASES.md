@@ -1,4 +1,10 @@
-# SysEye 1.3
+# SysEye 1.3.1
+
+[Download for Apple silicon](https://abdupattaev.github.io/SysEye/downloads/SysEye-1.3.1-arm64.zip) · [SHA-256 checksum](docs/downloads/SysEye-1.3.1-arm64.zip.sha256)
+
+The new icon folds a ribbon of cyan, blue and violet into an S. Features, settings and system requirements are unchanged from 1.3. The build is ad hoc signed and hasn’t been notarized by Apple, so macOS may block it.
+
+## SysEye 1.3
 
 [Download for Apple silicon](https://abdupattaev.github.io/SysEye/downloads/SysEye-1.3-arm64.zip) · [SHA-256 checksum](docs/downloads/SysEye-1.3-arm64.zip.sha256)
 

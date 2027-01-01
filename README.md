@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/icon.png" width="96" alt="SysEye icon"></p>
+<p align="center"><img src="docs/icon.png" width="96" alt="SysEye folded S icon"></p>
 
 # SysEye
 
@@ -6,11 +6,11 @@ A free, open-source task manager for the macOS menu bar.
 
 I built SysEye because I wanted to glance at a few live graphs while building things on my Mac. Most of the tools I tried cost money or locked me into a layout I couldn’t change. I wanted to choose what I saw and get back to work. I hope you find it useful too.
 
-**[Download SysEye 1.3 for Apple silicon](https://abdupattaev.github.io/SysEye/downloads/SysEye-1.3-arm64.zip)** · [Project page](https://abdupattaev.github.io/SysEye/) · [Release notes](RELEASES.md) · [SHA-256](docs/downloads/SysEye-1.3-arm64.zip.sha256)
+**[Download SysEye 1.3.1 for Apple silicon](https://abdupattaev.github.io/SysEye/downloads/SysEye-1.3.1-arm64.zip)** · [Project page](https://abdupattaev.github.io/SysEye/) · [Release notes](RELEASES.md) · [SHA-256](docs/downloads/SysEye-1.3.1-arm64.zip.sha256)
 
 <p align="center">
-  <img src="docs/screenshots/Dashboard-Dark.png" width="340" alt="SysEye 1.3 menu bar dashboard showing six graphs in dark mode">
-  <img src="docs/screenshots/Dashboard-Light.png" width="340" alt="SysEye 1.3 dashboard in light mode">
+  <img src="docs/screenshots/Dashboard-Dark.png" width="340" alt="SysEye 1.3.1 menu bar dashboard showing six graphs in dark mode">
+  <img src="docs/screenshots/Dashboard-Light.png" width="340" alt="SysEye 1.3.1 dashboard in light mode">
 </p>
 <p align="center">Dashboard screenshots with sample readings · <a href="docs/screenshots/Dashboard-Inspect.png">Inspect a moment across all six graphs</a></p>
 

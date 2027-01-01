@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="SysEye is a free, open-source menu bar task manager for macOS. See live CPU, GPU, memory, swap, disk and network activity while you build.">
 <title>SysEye — A free menu bar task manager for Mac</title>
-<link rel="icon" href="icon.png?v=1.3">
+<link rel="icon" href="icon.png?v=1.3.1">
 <style>
 :root{color-scheme:light dark;--bg:#f7f9ff;--ink:#111a34;--muted:#505f7b;--blue:#254fdb;--line:#d9e0ed;--wash:#dde8ff}
 *{box-sizing:border-box}
@@ -29,7 +29,10 @@ figure{margin:0;min-width:0;width:min(100%,386px);justify-self:center}figcaption
 .preview input:focus-visible+label{outline:3px solid var(--blue);outline-offset:2px}
 .preview img{display:none;width:100%;height:auto;filter:drop-shadow(0 14px 17px #10185030)}
 .preview .images{min-width:0;flex-basis:100%;order:-1;margin:0 0 17px;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;aspect-ratio:414/593}
-.preview img.light{width:min(100%,327px);border-radius:15px;box-shadow:0 14px 30px #10185025;filter:none}
+.preview .light{display:none;position:relative;width:min(100%,327px);border-radius:15px;box-shadow:0 14px 30px #10185025}
+.preview .light img{display:block;filter:none;border-radius:inherit}
+/* Keep the original 796 × 1346 capture and show the current app badge over its old icon. */
+.preview .light::after{content:"";position:absolute;left:6.28%;top:3.86%;transform:translate(-50%,-50%);width:10.8%;aspect-ratio:1;background:center/contain no-repeat url("icon.png?v=1.3.1");pointer-events:none}
 #dark:checked~.images .dark,#light:checked~.images .light,#inspect:checked~.images .inspect{display:block;margin:auto}
 .guide{border-block:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:6%;padding:36px 0 44px}h2{font-size:19px;margin:0 0 9px;letter-spacing:-.02em}.guide p{font-size:16px}
 footer{padding:26px 0 40px;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:14px}
@@ -39,29 +42,29 @@ footer{padding:26px 0 40px;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:
 </style>
 </head>
 <body>
-<header><div class="brand"><img src="icon.png?v=1.3" alt="">SysEye</div><nav><a href="#controls">How it works</a><a href="https://github.com/abdupattaev/SysEye">GitHub ↗</a></nav></header>
+<header><div class="brand"><img src="icon.png?v=1.3.1" alt="">SysEye</div><nav><a href="#controls">How it works</a><a href="https://github.com/abdupattaev/SysEye">GitHub ↗</a></nav></header>
 <main>
 <section class="hero">
 <div>
 <h1>Keep an eye on<br>your <span>Mac.</span></h1>
 <p class="lead">A free, open-source task manager for your menu bar. Check live graphs while you build, then see which processes are using the most resources.</p>
-<div class="actions"><a class="download" href="./downloads/SysEye-1.3-arm64.zip"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10M5 8l5 5 5-5M3 13v4h14v-4"/></svg>Download for Mac</a><a href="https://github.com/abdupattaev/SysEye#build-from-source">Build from source</a></div>
-<small>Version 1.3 · Apple silicon · macOS 26+ · ZIP, 2 MB · <a href="./downloads/SysEye-1.3-arm64.zip.sha256">SHA-256</a></small>
+<div class="actions"><a class="download" href="./downloads/SysEye-1.3.1-arm64.zip"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10M5 8l5 5 5-5M3 13v4h14v-4"/></svg>Download for Mac</a><a href="https://github.com/abdupattaev/SysEye#build-from-source">Build from source</a></div>
+<small>Version 1.3.1 · Apple silicon · macOS 26+ · ZIP, 2 MB · <a href="./downloads/SysEye-1.3.1-arm64.zip.sha256">SHA-256</a></small>
 <p class="install">Unzip and move SysEye to Applications. This build isn’t notarized by Apple, so macOS may block it.</p>
 </div>
 <figure>
 <fieldset class="preview">
-<legend>Choose a SysEye 1.3 dashboard screenshot</legend>
+<legend>Choose a SysEye 1.3.1 dashboard screenshot</legend>
 <input id="light" type="radio" name="preview" checked><label for="light">Light</label>
 <input id="dark" type="radio" name="preview"><label for="dark">Dark</label>
 <input id="inspect" type="radio" name="preview"><label for="inspect">Inspect</label>
 <div class="images">
-<img class="light" src="screenshots/Dashboard-Expanded.png" width="796" height="1346" fetchpriority="high" alt="Expanded SysEye dashboard on an Apple M5 with six activity graphs, memory and transfer details, and Unity and Terminal listed under Top CPU apps">
-<img class="dark" src="screenshots/Dashboard-Dark.png" width="414" height="593" loading="lazy" alt="SysEye 1.3 in dark mode with six activity graphs and Cleanup and Performance buttons">
+<div class="light"><img src="screenshots/Dashboard-Expanded.png" width="796" height="1346" fetchpriority="high" alt="Expanded SysEye dashboard on an Apple M5 with six activity graphs, memory and transfer details, and Unity and Terminal listed under Top CPU apps"></div>
+<img class="dark" src="screenshots/Dashboard-Dark.png" width="414" height="593" loading="lazy" alt="SysEye 1.3.1 in dark mode with six activity graphs and Cleanup and Performance buttons">
 <img class="inspect" src="screenshots/Dashboard-Inspect.png" width="414" height="593" loading="lazy" alt="Hovering over Disk shows read and write speeds and marks the same moment on all six graphs">
 </div>
 </fieldset>
-<figcaption>SysEye 1.3 menu bar dashboard</figcaption>
+<figcaption>SysEye 1.3.1 menu bar dashboard</figcaption>
 </figure>
 </section>
 <section id="controls" class="guide">
