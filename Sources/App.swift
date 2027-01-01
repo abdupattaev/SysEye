@@ -8,6 +8,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var window: NSWindow?
     private var panel: NSPanel?
     private var pending: DispatchWorkItem?
+    private var dwell: CALayer?
     private var tracking: Timer?
     private var outsideSince: Date?
     private var atLogin = false
@@ -115,16 +116,40 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     @objc private func manager() { show(.performance) }
     @objc func mouseEntered(with event: NSEvent) {
         guard model.hoverEnabled, panel == nil else { return }
-        pending?.cancel()
+        cancelHover()
+        if let button = status.button, !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
+            button.wantsLayer = true
+            let line = CAGradientLayer()
+            line.colors = [NSColor.systemTeal.cgColor, NSColor.systemBlue.cgColor, NSColor.systemIndigo.cgColor]
+            line.frame = CGRect(x:5,y:button.isFlipped ? button.bounds.height-3 : 1,
+                                width:max(1,button.bounds.width-10),height:2)
+            line.cornerRadius = 1
+            button.layer?.addSublayer(line)
+            let progress = CABasicAnimation(keyPath:"transform.scale.x")
+            progress.fromValue = 0
+            progress.toValue = 1
+            progress.duration = 1
+            line.add(progress,forKey:"dwell")
+            dwell = line
+        }
         model.sampleApps()
         let request = DispatchWorkItem { [weak self] in
-            if let self, self.model.hoverEnabled, self.mode == .closed,
+            guard let self else { return }
+            self.dwell?.removeFromSuperlayer()
+            self.dwell = nil
+            if self.model.hoverEnabled, self.mode == .closed,
                self.buttonRect.contains(NSEvent.mouseLocation) { self.showPreview(.hover) }
         }
         pending = request
         DispatchQueue.main.asyncAfter(deadline:.now()+1,execute:request)
     }
-    @objc func mouseExited(with event: NSEvent) { pending?.cancel() }
+    private func cancelHover() {
+        pending?.cancel()
+        pending = nil
+        dwell?.removeFromSuperlayer()
+        dwell = nil
+    }
+    @objc func mouseExited(with event: NSEvent) { cancelHover() }
     private var buttonRect: NSRect {
         guard let button = status.button, let win = button.window else { return .zero }
         return win.convertToScreen(button.convert(button.bounds,to:nil))
@@ -139,7 +164,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         panel.setFrame(frame,display:true,animate:animated && !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion)
     }
     private func showPreview(_ requested:DashboardMode) {
-        pending?.cancel()
+        cancelHover()
         guard mode != requested else { return }
         mode = requested
         tracking?.invalidate()
@@ -153,13 +178,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             p.level = .popUpMenu
             p.hidesOnDeactivate = false
             p.collectionBehavior = [.canJoinAllSpaces,.fullScreenAuxiliary,.transient,.ignoresCycle]
-            let hosting = NSHostingView(rootView:Preview(model:model).fixedSize())
+            let height = (status.button?.window?.screen?.visibleFrame.height ?? 750) - 16
+            let hosting = NSHostingView(rootView:Preview(model:model,availableHeight:height).fixedSize())
             hosting.sizingOptions = [.intrinsicContentSize]
             p.contentView = hosting
             panel = p
         }
         position(animated:false)
+        let fade = panel?.isVisible == false && !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
+        if fade { panel?.alphaValue = 0.3 }
         panel?.orderFrontRegardless()
+        if fade {
+            NSAnimationContext.runAnimationGroup { context in
+                context.duration = 0.12
+                panel?.animator().alphaValue = 1
+            }
+        }
         DispatchQueue.main.async { [weak self] in self?.position(animated:false) }
         // A clicked dashboard stays open while the pointer moves elsewhere.
         if requested == .clicked {
@@ -194,7 +228,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }
     }
     private func hidePreview() {
-        pending?.cancel()
+        cancelHover()
         tracking?.invalidate()
         tracking = nil
         if let token = localDismissal { NSEvent.removeMonitor(token); localDismissal = nil }

@@ -6,7 +6,13 @@ A free, open-source task manager for the macOS menu bar.
 
 I built SysEye because I wanted to glance at a few live graphs while building things on my Mac. Most of the tools I tried cost money or locked me into a layout I couldn’t change. I wanted to choose what I saw and get back to work. I hope you find it useful too.
 
-**[Download SysEye 1.2.1 for Apple silicon](https://github.com/abdupattaev/SysEye/raw/refs/heads/main/docs/downloads/SysEye-1.2.1-arm64.zip)** · [Project page](https://abdupattaev.github.io/SysEye/) · [Release notes](https://github.com/abdupattaev/SysEye/blob/main/RELEASES.md)
+**[Download SysEye 1.3 for Apple silicon](https://abdupattaev.github.io/SysEye/downloads/SysEye-1.3-arm64.zip)** · [Project page](https://abdupattaev.github.io/SysEye/) · [Release notes](RELEASES.md) · [SHA-256](docs/downloads/SysEye-1.3-arm64.zip.sha256)
+
+<p align="center">
+  <img src="docs/screenshots/Dashboard-Dark.png" width="340" alt="SysEye 1.3 menu bar dashboard showing six graphs in dark mode">
+  <img src="docs/screenshots/Dashboard-Light.png" width="340" alt="SysEye 1.3 dashboard in light mode">
+</p>
+<p align="center">Dashboard screenshots with sample readings · <a href="docs/screenshots/Dashboard-Inspect.png">Inspect a moment across all six graphs</a></p>
 
 ## Getting started
 
@@ -17,6 +23,7 @@ SysEye enables Open at Login on first launch. You can switch it off in Settings.
 | Action | What you’ll see |
 | --- | --- |
 | Click the menu bar readings | A dashboard with CPU, GPU, memory, swap, disk and network graphs |
+| Move across a dashboard graph | The readings on every visible graph at the same moment |
 | Double-click | Performance history for the last 30 seconds, one minute or two minutes |
 | Right-click the CPU graph | Separate graphs for each performance and efficiency core |
 | Choose Processes | A searchable, sortable list of running processes |

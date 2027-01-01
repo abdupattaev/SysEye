@@ -8,6 +8,15 @@ import Foundation
             precondition(statusAction(clicks:2,mode:mode) == .openWindow)
         }
         print("Menu click routing passed")
+        let samples = (0..<120).map { Sample(date:Date(timeIntervalSince1970:Double($0))) }
+        precondition(dashboardDate(in:[],slot:0) == nil)
+        precondition(dashboardDate(in:samples,slot:0) == samples[90].date)
+        precondition(dashboardDate(in:samples,slot:29) == samples[119].date)
+        precondition(dashboardDate(in:samples,slot:30) == nil)
+        precondition(dashboardDate(in:Array(samples.prefix(3)),slot:0) == samples[0].date)
+        precondition(dashboardDate(in:Array(samples.prefix(3)),slot:6) == samples[1].date)
+        precondition(dashboardDate(in:Array(samples.prefix(3)),slot:7) == samples[2].date)
+        print("Dashboard history alignment passed")
         let hw = Hardware()
         print(hw.chip, hw.kinds, hw.gpuCores ?? -1)
         let sampler = Sampler()

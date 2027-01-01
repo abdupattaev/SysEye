@@ -1,4 +1,16 @@
-# SysEye 1.2.1
+# SysEye 1.3
+
+[Download for Apple silicon](https://abdupattaev.github.io/SysEye/downloads/SysEye-1.3-arm64.zip) · [SHA-256 checksum](docs/downloads/SysEye-1.3-arm64.zip.sha256)
+
+- Move across any dashboard graph to [compare all six readings at the same moment](docs/screenshots/Dashboard-Inspect.png). Click a graph to open Performance.
+- The dashboard has new [dark](docs/screenshots/Dashboard-Dark.png) and [light](docs/screenshots/Dashboard-Light.png) designs. The optional one-second hover preview shows a progress line and respects Reduce Motion.
+- Hover over Disk for a Cleanup shortcut. Scan first, review the files and sizes, then choose what to remove. Deletion requires confirmation.
+
+The ZIP includes SysEye.app, the user guide and the MIT license. It requires Apple silicon and macOS 26 or later. This build is ad hoc signed and hasn’t been notarized by Apple, so macOS may block it. You can also [build from source](README.md#build-from-source).
+
+To verify the ZIP, save the checksum beside it and run `shasum -a 256 -c SysEye-1.3-arm64.zip.sha256` in that folder.
+
+## SysEye 1.2.1
 
 [Download for Apple silicon](https://github.com/abdupattaev/SysEye/raw/refs/heads/main/docs/downloads/SysEye-1.2.1-arm64.zip) · [SHA-256 checksum](docs/downloads/SysEye-1.2.1-arm64.zip.sha256)
 

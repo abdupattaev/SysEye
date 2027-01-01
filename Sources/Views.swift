@@ -61,7 +61,8 @@ struct Manager: View {
                         .font(.caption).foregroundStyle(.secondary)
                 }.padding(.leading,12)
             }.padding(.horizontal,12).padding(.top,49).padding(.bottom,24)
-                .frame(width:184).background(Background(material:.sidebar))
+                .frame(width:184).background(Aurora(accent:model.color(.cpu)).opacity(0.56))
+                .background(Background(material:.sidebar))
             Divider()
             VStack(alignment:.leading,spacing:18) {
                 HStack(spacing:14) {
@@ -105,6 +106,7 @@ struct Manager: View {
                 }
             }.padding(.horizontal,24).padding(.top,25).padding(.bottom,20)
                 .frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.topLeading)
+                .background(Aurora(accent:model.color(.cpu)).opacity(model.page == .cleanup ? 0.15 : 0.28))
                 .background(Color(nsColor:.windowBackgroundColor).opacity(0.89))
         }.background(Background(material:.underWindowBackground))
             .ignoresSafeArea().frame(minWidth:1000,minHeight:620)
@@ -176,7 +178,7 @@ struct Preferences: View {
                 }.pickerStyle(.segmented)
                 Toggle("Show expanded details",isOn:$model.expanded)
                 HStack {
-                    Text("Click a graph in the dashboard to open its Performance view.").font(.callout).foregroundStyle(.secondary)
+                    Text("Move across any graph to compare readings at one moment. Click it to open Performance.").font(.callout).foregroundStyle(.secondary)
                     Spacer()
                     Button("Show Preview") { model.preview?() }
                 }
@@ -194,75 +196,3 @@ struct Preferences: View {
     }
 }
 
-struct Preview: View {
-    @ObservedObject var model: Monitor
-    var body: some View {
-        let s = model.latest
-        let all = Metric.allCases.filter { model.dashboard.contains($0.rawValue) }
-        let featured = all.filter { model.focus && ($0 == .cpu || $0 == .gpu) }
-        let metrics = all.filter { !featured.contains($0) }
-        VStack(alignment:.leading,spacing:12) {
-            HStack(spacing:10) {
-                Image(nsImage:NSApp.applicationIconImage).resizable().frame(width:27,height:27)
-                Text("SysEye").font(.system(size:17,weight:.bold,design:.rounded))
-                Live()
-                Spacer()
-                Button { model.open?(.settings) } label: { Image(systemName:"gearshape") }.buttonStyle(.plain).help("Settings")
-                Button {
-                    model.expanded.toggle()
-                } label: { Image(systemName:model.expanded ? "chevron.up" : "chevron.down").frame(width:20,height:20) }
-                    .buttonStyle(.plain).help(model.expanded ? "Collapse details" : "Expand details")
-            }
-            if !featured.isEmpty {
-                HStack(spacing:10) {
-                    ForEach(featured) { m in
-                        Button { model.show(m) } label: {
-                            Tile(model:model,metric:m,featured:true)
-                        }.buttonStyle(.plain)
-                    }
-                }
-            }
-            if !metrics.isEmpty {
-                let columns = min(featured.isEmpty ? 3 : 4, metrics.count)
-                LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:8),count:columns),spacing:8) {
-                    ForEach(metrics) { m in
-                        Button { model.show(m) } label: { Tile(model:model,metric:m,compact:true) }.buttonStyle(.plain)
-                    }
-                }
-            }
-            if model.expanded {
-                Grid(alignment:.leading,horizontalSpacing:12,verticalSpacing:7) {
-                    GridRow { Text("Memory"); Spacer(); Text("\(bytes(Double(s.host.used))) of \(bytes(Double(s.host.total)))") }
-                    GridRow { Text("Disk"); Spacer(); Text("Read \(rate(s.read))    Write \(rate(s.write))") }
-                    GridRow { Text("Network"); Spacer(); Text("↓ \(rate(s.down))    ↑ \(rate(s.up))") }
-                }.foregroundStyle(.secondary).monospacedDigit().font(.callout)
-                Divider()
-            }
-            HStack {
-                Text("Top CPU apps").font(.callout.weight(.semibold)).foregroundStyle(.secondary)
-                Spacer()
-                Button("Processes") { model.open?(.processes) }.buttonStyle(.link).font(.callout)
-            }
-            let apps = model.topApps
-            ForEach(0..<model.topCount,id:\.self) { i in
-                HStack {
-                    if apps.indices.contains(i) {
-                        ProcessName(row:apps[i])
-                        Spacer()
-                        Text(percent(apps[i].cpu,detail:true)).monospacedDigit()
-                    } else { Text("Waiting for application data…").foregroundStyle(.secondary) }
-                }.frame(height:22)
-            }
-            Divider()
-            HStack {
-                Button { model.open?(.cleanup) } label: { Label("Cleanup",systemImage:"sparkles") }
-                Spacer()
-                Button("Open Performance") { model.open?(.performance) }.buttonStyle(.borderedProminent)
-            }.controlSize(.large)
-        }.padding(17).frame(width:featured.isEmpty ? 428 : 482).fixedSize(horizontal:false,vertical:true)
-            .background(.background.opacity(0.42))
-            .background(Background(material:.popover))
-            .clipShape(RoundedRectangle(cornerRadius:24))
-            .overlay(RoundedRectangle(cornerRadius:24).strokeBorder(.primary.opacity(0.11)))
-    }
-}

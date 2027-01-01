@@ -105,77 +105,40 @@ struct Tile: View {
     @ObservedObject var model: Monitor
     let metric: Metric
     var active = false
-    var compact = false
-    var featured = false
-    @LocalState private var hover: Int?
     @LocalState private var over = false
     @Environment(\.accessibilityReduceMotion) private var reduce
+
     var body: some View {
         let tint = model.color(metric)
         let values = model.history.suffix(30).map { $0.value(metric) }
-        let capacity = min(30,max(8,values.count))
-        let value = model.latest.value(metric)
-        let measured = values.compactMap { $0 }
-        let normal = metric == .swap && value != nil ? bytes(Double(model.latest.host.swap)) : metric.label(value)
-        let index = (hover ?? -1) - capacity + values.count
-        let inspect = values.indices.contains(index) && values[index] != nil
-        VStack(alignment:.leading,spacing:compact ? 3 : 6) {
-            HStack(spacing:6) {
-                Image(systemName:metric.symbol).foregroundStyle(tint)
-                Text(metric.rawValue).foregroundStyle(.secondary)
+        let peak = values.compactMap { $0 }.max() ?? 0
+        let shape = RoundedRectangle(cornerRadius:16,style:.continuous)
+        VStack(alignment:.leading,spacing:5) {
+            HStack(spacing:7) {
+                MeterBadge(symbol:metric.symbol,tint:tint,side:22)
+                Text(metric.rawValue).font(.system(size:12,weight:.semibold))
                 Spacer(minLength:1)
-                if featured {
-                    if inspect, let hover {
-                        Text(hover == capacity-1 ? "Now" : "\(capacity-1-hover)s ago").font(.caption).foregroundStyle(.secondary)
-                    } else {
-                        Text("Peak \(percent(measured.max()))").font(.caption).foregroundStyle(.secondary)
-                    }
-                } else if !compact && (active || over) {
-                    Image(systemName:active ? "checkmark.circle.fill" : "arrow.up.right").foregroundStyle(tint)
-                }
-            }.font(.system(size:featured ? 13 : 12,weight:.medium))
-            Text(inspect ? metric.label(values[index]) : normal)
-                .font(.system(size:featured ? 29 : compact ? 18 : 22,weight:.semibold,design:.rounded))
-                .lineLimit(1).minimumScaleFactor(0.66).monospacedDigit().contentTransition(.numericText())
-            GeometryReader { geo in
-                Plot(samples:values,color:tint,grid:featured,
-                     maximum:metric.isRate ? max(1024,(measured.max() ?? 0)*1.15) : 100,
-                     capacity:capacity,style:model.style,texture:model.texture)
-                if inspect, let hover {
-                    Rectangle().fill(tint.opacity(0.55)).frame(width:1)
-                        .offset(x:3.6 + CGFloat(hover)*max(0,geo.size.width-7.2)/CGFloat(capacity-1))
-                        .allowsHitTesting(false)
-                }
-            }.frame(height:featured ? 68 : compact ? 23 : 37)
-            .contentShape(Rectangle())
-            .overlay {
-                if featured {
-                    GeometryReader { geo in
-                        Color.clear.contentShape(Rectangle()).onContinuousHover { phase in
-                            if case let .active(p) = phase {
-                                let fraction = min(1,max(0,(p.x-3.6)/max(1,geo.size.width-7.2)))
-                                let next = Int((fraction*CGFloat(capacity-1)).rounded())
-                                if next != hover { hover = next }
-                            } else { hover = nil }
-                        }
-                    }
+                if active || over {
+                    Image(systemName:active ? "checkmark.circle.fill" : "arrow.up.right")
+                        .foregroundStyle(tint)
                 }
             }
+            Text(metric.label(model.latest.value(metric)))
+                .font(.system(size:22,weight:.semibold,design:.rounded))
+                .lineLimit(1).minimumScaleFactor(0.66).monospacedDigit()
+            Plot(samples:values,color:tint,maximum:metric.isRate ? max(1024,peak*1.15) : 100,
+                 capacity:max(8,values.count),style:model.style,texture:model.texture)
+                .frame(height:34)
         }
-        .padding(.horizontal,compact ? 10 : 13).padding(.top,11).padding(.bottom,8)
+        .padding(.horizontal,13).padding(.top,11).padding(.bottom,8)
         .frame(maxWidth:.infinity,alignment:.leading)
-        .background {
-            RoundedRectangle(cornerRadius:15).fill(
-                LinearGradient(colors:[tint.opacity(active ? 0.17 : over ? 0.12 : featured ? 0.09 : 0.045),
-                                       tint.opacity(active ? 0.04 : 0.012)],startPoint:.topLeading,endPoint:.bottomTrailing))
-                .background(.background.opacity(0.48),in:RoundedRectangle(cornerRadius:15))
-        }
-        .overlay(RoundedRectangle(cornerRadius:15).strokeBorder(active || over ? tint.opacity(0.64) : .primary.opacity(0.1),lineWidth:active ? 1.5 : 1))
-        .contentShape(Rectangle())
-        .onHover { inside in
-            withAnimation(reduce ? nil : .easeOut(duration:0.14)) { over = inside }
-            if !inside { hover = nil }
-        }
+        .background(shape.fill(LinearGradient(colors:[tint.opacity(active ? 0.17 : over ? 0.12 : 0.045),
+            tint.opacity(active ? 0.04 : 0.012)],startPoint:.topLeading,endPoint:.bottomTrailing)))
+        .background(.background.opacity(0.48),in:shape)
+        .overlay(shape.strokeBorder(active || over ? tint.opacity(0.64) : .primary.opacity(0.1),lineWidth:active ? 1.5 : 1))
+        .scaleEffect(over && !reduce ? 1.015 : 1)
+        .contentShape(shape)
+        .onHover { inside in withAnimation(reduce ? nil : .easeOut(duration:0.14)) { over = inside } }
     }
 }
 

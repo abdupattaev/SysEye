@@ -259,3 +259,11 @@ final class Monitor: ObservableObject {
     }
 }
 typealias LocalState<Value> = SwiftUI.State<Value>
+
+// A shared timestamp keeps the six cards aligned while the live buffer advances.
+func dashboardDate(in history:[Sample],slot:Int) -> Date? {
+    let series = history.suffix(30)
+    let capacity = max(8,series.count)
+    guard (0..<capacity).contains(slot), !series.isEmpty else { return nil }
+    return series[max(series.startIndex,series.endIndex-capacity+slot)].date
+}
